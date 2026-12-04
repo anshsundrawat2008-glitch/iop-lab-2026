@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str1[200], str2[200], copy[200], reverse[200];
+    int i, len;
+
+    printf("Enter first string: ");
+    fgets(str1, sizeof(str1), stdin);
+    str1[strcspn(str1, "\n")] = '\0';
+
+    printf("Enter second string: ");
+    fgets(str2, sizeof(str2), stdin);
+    str2[strcspn(str2, "\n")] = '\0';
+
+    len = strlen(str1);
+    printf("Length = %d\n", len);
+
+    strcpy(copy, str1);
+    printf("Copied string = %s\n", copy);
+
+    strcat(str1, str2);
+    printf("Concatenated string = %s\n", str1);
+
+    printf("Comparison = %d\n", strcmp(copy, str2));
+
+    for (i = 0; i < len; i++)
+        reverse[i] = copy[len - 1 - i];
+
+    reverse[len] = '\0';
+    printf("Reversed string = %s\n", reverse);
+
+    return 0;
+}
